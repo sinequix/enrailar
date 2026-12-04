@@ -17,8 +17,8 @@ gtag('config', '${GA_MEASUREMENT_ID}');`;
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Enrailar",
-  description: "Recuperar los trenes de Argentina. Fase 1: monitoreo.",
+  title: "Enrailar · Recuperar los trenes de Argentina",
+  description: "Recuperar los trenes de Argentina. Fase 1: monitoreo. Una iniciativa de Sinequix.",
   icons: {
     icon: [
       { url: "/brand/favicon.svg", type: "image/svg+xml" },

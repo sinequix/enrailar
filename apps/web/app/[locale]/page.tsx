@@ -2,6 +2,7 @@ import { HACKATRAIN_START, HACKATRAIN_WHEN, PUBLIC_CONTACT } from "@enrailar/sha
 import { notFound } from "next/navigation";
 import { Countdown } from "../countdown.tsx";
 import { HtmlLang } from "../components/html-lang.tsx";
+import { JsonLd } from "../components/json-ld.tsx";
 import { DroneIcon, MapIcon, PeopleIcon } from "../components/icons.tsx";
 import { JoinForms } from "../components/join.tsx";
 import { SyntheticFigure } from "../components/picture.tsx";
@@ -10,6 +11,7 @@ import { SiteHeader } from "../components/site-header.tsx";
 import { Button } from "../components/ui/button.tsx";
 import { Card } from "../components/ui/card.tsx";
 import { COPY, isLocale, type Locale, OG_IMAGE, POST_SLUG, SITE_URL } from "../../src/copy.ts";
+import { siteJsonLd } from "../../src/seo-jsonld.ts";
 import { SUMATE_PRESELECT } from "../../src/submit.ts";
 import { turnstileSiteKeyFromProcess } from "../../src/turnstile.ts";
 
@@ -93,6 +95,7 @@ function HomePage({ locale }: { locale: Locale }) {
   return (
     <>
       <HtmlLang locale={locale} />
+      <JsonLd data={siteJsonLd(locale)} />
       <a className="skip" href="#contenido">{copy.skip}</a>
       <SiteHeader locale={locale} />
       <main id="contenido" lang={locale}>

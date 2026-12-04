@@ -3,6 +3,7 @@ import { guardRequest } from "../src/app-guard.ts";
 import { handleAuth, type RateDatabase } from "../src/auth-http.ts";
 import type { AuthEnv } from "../src/auth.ts";
 import { asDatabase, bindDb } from "../src/request-db.ts";
+import { apexRedirect } from "../src/canonical-host.ts";
 import { withSecurityHeaders } from "../src/security-headers.ts";
 
 interface WebEnv extends AuthEnv {
@@ -23,6 +24,8 @@ export default {
       proc.env.EMAIL_VERIFICATION_REQUIRED = env.EMAIL_VERIFICATION_REQUIRED ?? "";
     }
     const https = url.protocol === "https:";
+    const hostRedirect = apexRedirect(url, request.method);
+    if (hostRedirect) return await withSecurityHeaders(hostRedirect, https);
     if (url.pathname.startsWith("/api/auth")) {
       return await withSecurityHeaders(await handleAuth(request, env, env.DB), https);
     }
