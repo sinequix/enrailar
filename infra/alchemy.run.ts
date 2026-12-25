@@ -108,7 +108,7 @@ export default Stack(
       ...domain(`inbox.${DOMAIN}`),
       env: {
         BUCKET: bucket,
-        AI: Cloudflare.Workers.AI(),
+        // Workers AI binding removed until the inbox moves to another model router.
         EMAIL: inboxSend,
         DOMAINS: DOMAIN,
         EMAIL_ADDRESSES: [...ROLE_MAILBOXES],

@@ -29,9 +29,7 @@
 			"preview_bucket_name": "agentic-inbox"
 		}
 	],
-	"ai": {
-		"binding": "AI"
-	},
+	// Workers AI binding removed until the inbox moves to another model router.
 	"durable_objects": {
 		"bindings": [
 			{
