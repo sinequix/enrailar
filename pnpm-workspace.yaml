@@ -7,3 +7,12 @@ packages:
   - "infra"
 minimumReleaseAge: 0
 strictDepBuilds: false
+overrides:
+  # Security: miniflare pins undici 7.29.1 (GHSA-xjj6-f33q-929c, GHSA-4w7w-5xrc-9h26, GHSA-2m5v-pch6-74hx, GHSA-qrxm-fqhp-jwvm and others).
+  "undici@>=7.0.0 <7.30.1": "7.30.2"
+  # Security: satori pins fflate 0.7.3 (GHSA-px8p-9vwx-vf98).
+  "fflate@>=0.7.0 <0.7.5": "0.7.5"
+  # rolldown's optional wasm32 binding pulls the @emnapi 2.0 beta, which pnpm then picks as the peer of
+  # @astrojs/astro2tsx and `astro check` crashes ("this.bridge.setLastError is not a function").
+  "@emnapi/core@2.0.0-beta.2": "1.11.3"
+  "@emnapi/runtime@2.0.0-beta.2": "1.11.3"

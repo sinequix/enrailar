@@ -17,7 +17,6 @@ async function fillVolunteer(page: Page, locale: "es" | "en"): Promise<void> {
       region: "Buenos Aires",
       profile: "Ingeniería",
       howHelp: "Puedo relevar vías y documentar el estado.",
-      consent: "#sumate-consent",
     }
     : {
       intent: "Collaborate",
@@ -26,16 +25,19 @@ async function fillVolunteer(page: Page, locale: "es" | "en"): Promise<void> {
       region: "Buenos Aires",
       profile: "Engineering",
       howHelp: "I can survey track and write down what is there.",
-      consent: "#sumate-consent",
     };
-  await page.locator("form.sumate-form").getByText(copy.intent, { exact: true }).click();
+  const intent = page.getByRole("checkbox", { name: copy.intent, exact: true });
+  await intent.check();
+  await expect(intent).toBeChecked();
   await page.locator("#sumate-name").fill(copy.name);
   await page.locator("#sumate-email").fill("ana@example.com");
   await page.locator("#sumate-city").fill(copy.city);
   await page.locator("#sumate-region").fill(copy.region);
   await page.locator("#sumate-profile").selectOption({ label: copy.profile });
   await page.locator("#sumate-howHelp").fill(copy.howHelp);
-  await page.locator(copy.consent).click();
+  const consent = page.locator("#sumate-consent");
+  await consent.check();
+  await expect(consent).toBeChecked();
   await expect.poll(() => tokenValue(page)).not.toBe("");
 }
 

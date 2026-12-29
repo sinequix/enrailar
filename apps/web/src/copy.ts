@@ -89,6 +89,8 @@ interface Copy {
   hackatrainPoints: string[];
   hackatrainCta: string;
   blogTitle: string;
+  /** Título del documento (el H1 sigue siendo `blogTitle`). */
+  blogMetaTitle: string;
   blogDeck: string;
   postTitle: string;
   postDeck: string;
@@ -179,6 +181,13 @@ interface Copy {
     signedOut: string;
     mismatch: string;
     failed: string;
+    meta: {
+      crear: { title: string; description: string };
+      ingresar: { title: string; description: string };
+      recuperar: { title: string; description: string };
+      verificar: { title: string; description: string };
+      seguridad: { title: string; description: string };
+    };
   };
   app: {
     home: string;
@@ -329,6 +338,7 @@ export const COPY: Record<Locale, Copy> = {
     ],
     hackatrainCta: "Preinscribirme",
     blogTitle: "Bitácora",
+    blogMetaTitle: "Bitácora de Enrailar · Notas de trabajo del proyecto",
     blogDeck: "Notas de trabajo del proyecto. Lo que se decide, lo que se mide y lo que todavía no se sabe.",
     postTitle: "Recuperar los trenes empieza por verlos",
     postDeck: "Mapa, inspección y un corredor que funcione. El texto de origen está en X.",
@@ -381,7 +391,7 @@ export const COPY: Record<Locale, Copy> = {
       region: "La región o el país es demasiado largo.",
       profile: "Elegí un perfil.",
       howHelp: "Contanos cómo querés ayudar.",
-      link: "El enlace tiene que ser https.",
+      link: "Revisá el enlace: pegá uno solo, por ejemplo linkedin.com/in/tu-perfil.",
       message: "El mensaje es demasiado largo.",
       consent: "Hace falta el consentimiento para tratar los datos según la Ley 25.326.",
       turnstileToken: "Falta la verificación.",
@@ -425,6 +435,28 @@ export const COPY: Record<Locale, Copy> = {
       signedOut: "Entrá para ver las sesiones, las passkeys y el segundo factor.",
       mismatch: "Las contraseñas no coinciden.",
       failed: "No se pudo completar. Revisá los datos.",
+      meta: {
+        crear: {
+          title: "Crear una cuenta de Enrailar · Acceso al proyecto",
+          description: "Página para crear una cuenta en Enrailar, la iniciativa de Sinequix para recuperar los trenes de Argentina.",
+        },
+        ingresar: {
+          title: "Ingresar a Enrailar · Acceso a tu cuenta",
+          description: "Página para ingresar a una cuenta de Enrailar, la iniciativa de Sinequix para recuperar los trenes de Argentina.",
+        },
+        recuperar: {
+          title: "Recuperar el acceso a una cuenta de Enrailar",
+          description: "Página para recuperar el acceso a una cuenta de Enrailar con un enlace enviado al correo.",
+        },
+        verificar: {
+          title: "Verificá tu correo de una cuenta de Enrailar",
+          description: "Página para confirmar una cuenta de Enrailar con el enlace de verificación enviado al correo.",
+        },
+        seguridad: {
+          title: "Seguridad de la cuenta de Enrailar · Acceso",
+          description: "Página para administrar el acceso a una cuenta de Enrailar: passkeys, segundo factor y sesiones.",
+        },
+      },
     },
     app: {
       home: "Inicio",
@@ -571,6 +603,7 @@ export const COPY: Record<Locale, Copy> = {
     ],
     hackatrainCta: "Pre-register",
     blogTitle: "Log",
+    blogMetaTitle: "Enrailar project log · Working notes from the project",
     blogDeck: "Working notes from the project. What gets decided, what gets measured, and what is still unknown.",
     postTitle: "Restoring the railways starts by seeing them",
     postDeck: "A map, an inspection, and a corridor that works. The source note is on X.",
@@ -624,7 +657,7 @@ export const COPY: Record<Locale, Copy> = {
       region: "The region or country is too long.",
       profile: "Choose a profile.",
       howHelp: "Tell us how you want to help.",
-      link: "The link has to be https.",
+      link: "Check the link: paste just one, for example linkedin.com/in/your-profile.",
       message: "The message is too long.",
       consent: "Consent is required to process this data under Law 25.326.",
       turnstileToken: "Verification is missing.",
@@ -668,6 +701,28 @@ export const COPY: Record<Locale, Copy> = {
       signedOut: "Sign in to see sessions, passkeys and the second factor.",
       mismatch: "The passwords do not match.",
       failed: "Could not finish. Check the fields.",
+      meta: {
+        crear: {
+          title: "Create an Enrailar account · Project access",
+          description: "Page to create an Enrailar account, a Sinequix initiative to restore Argentina's railways.",
+        },
+        ingresar: {
+          title: "Sign in to Enrailar · Account access",
+          description: "Page to sign in to an Enrailar account, a Sinequix initiative to restore Argentina's railways.",
+        },
+        recuperar: {
+          title: "Recover access to an Enrailar account",
+          description: "Page to recover access to an Enrailar account with a link sent to your email.",
+        },
+        verificar: {
+          title: "Verify your email for an Enrailar account",
+          description: "Page to confirm an Enrailar account with the verification link sent to your email.",
+        },
+        seguridad: {
+          title: "Enrailar account security · Access settings",
+          description: "Page to manage access to an Enrailar account: passkeys, two-factor authentication and sessions.",
+        },
+      },
     },
     app: {
       home: "Home",

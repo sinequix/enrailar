@@ -80,6 +80,23 @@ Deno.test("la ficha única preselecciona desde el hash y exige una intención", 
   });
   assert(parsed.success);
   assertEquals(SUMATE_PATH, "/v1/sumate");
+  const bare = parseSumate({
+    intents: ["hackatrain"],
+    email: "hola@enrailar.com",
+    name: "Equipo",
+    city: "Tandil",
+    region: "",
+    profile: "dev",
+    howHelp: "Quiero programar.",
+    link: "linkedin.com/in/ejemplo",
+    message: "",
+    locale: "es",
+    consent: true,
+    turnstileToken: "token",
+    company_url: "",
+  });
+  assert(bare.success, "un enlace sin https:// no frena el envío");
+  assertEquals(bare.data.link, "https://linkedin.com/in/ejemplo");
   assert(!parseSumate({
     intents: [],
     email: "",
@@ -205,6 +222,11 @@ Deno.test("el recuerdo de Sumate no guarda el correo", () => {
   assert(forms.includes("components/ui/button.tsx"));
   const layout = Deno.readTextFileSync(new URL("../app/layout.tsx", import.meta.url));
   assert(layout.includes("sumateBootScript"));
+  assert(layout.includes('"https://analytics.ahrefs.com/analytics.js"'));
+  assert(layout.includes('"zh3y3cn8V+6DKAB/bteo9w"'));
+  assert(layout.includes('"G-Y0M7G9KGEW"'));
+  assert(layout.includes("https://www.googletagmanager.com/gtag/js?id="));
+  assert(layout.includes("GA_INLINE_SCRIPT"));
 });
 
 Deno.test("el pie atribuye el copyright a Sinequix", () => {

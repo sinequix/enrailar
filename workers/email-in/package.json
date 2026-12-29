@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@enrailar/shared": "workspace:*",
-    "postal-mime": "2.7.3"
+    "postal-mime": "4.2.1"
   },
   "devDependencies": {
     "typescript": "7.0.2"

@@ -4,6 +4,7 @@
     "jsr:@std/assert@^1.0.19": "1.0.19",
     "jsr:@std/internal@^1.0.12": "1.0.14",
     "npm:postal-mime@2.7.3": "2.7.3",
+    "npm:postal-mime@4.2.1": "4.2.1",
     "npm:typescript@7.0.2": "7.0.2",
     "npm:zod@4.6.7": "4.6.7"
   },
@@ -122,6 +123,9 @@
     "postal-mime@2.7.3": {
       "integrity": "sha512-MjhXadAJaWgYzevi46+3kLak8y6gbg0ku14O1gO/LNOuay8dO+1PtcSGvAdgDR0DoIsSaiIA8y/Ddw6MnrO0Tw=="
     },
+    "postal-mime@4.2.1": {
+      "integrity": "sha512-uFQnu6TPJe5IGzj3ZIjzAYCk7qnVYM3KFvo0JpRFftJKtxJcUSMgTaWsIXDakTKfN71fUULhjNNVbNonim5f0Q=="
+    },
     "typescript@7.0.2": {
       "integrity": "sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==",
       "optionalDependencies": [
@@ -159,7 +163,7 @@
     ],
     "packageJson": {
       "dependencies": [
-        "npm:postal-mime@2.7.3",
+        "npm:postal-mime@4.2.1",
         "npm:typescript@7.0.2"
       ]
     },

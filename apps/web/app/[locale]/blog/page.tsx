@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) return {};
   const copy = COPY[locale];
   return {
-    title: `${copy.blogTitle} · Enrailar`,
+    title: copy.blogMetaTitle,
     description: copy.blogDeck,
     alternates: {
       canonical: `${SITE_URL}/${locale}/blog`,
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     openGraph: {
       type: "website",
       siteName: "Enrailar",
-      title: `${copy.blogTitle} · Enrailar`,
+      title: copy.blogMetaTitle,
       description: copy.blogDeck,
       url: `${SITE_URL}/${locale}/blog`,
       images: [OG_IMAGE],
