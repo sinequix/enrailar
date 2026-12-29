@@ -7,9 +7,23 @@
  *
  * - isPromptInjection: scans email bodies for malicious prompt injection.
  * - verifyDraft: reviews draft email bodies and removes agent/system artifacts.
+ *
+ * Workers AI is switched off (`WORKERS_AI_ENABLED = false`) until the inbox
+ * moves to another model router, and the `AI` binding is no longer deployed
+ * (infra/alchemy.run.ts, wrangler.jsonc). While it is off, neither helper
+ * calls Workers AI: isPromptInjection fails closed (returns true, so the
+ * auto-draft is skipped) and verifyDraft returns the body unchanged.
  */
 
 import { escapeHtml, stripHtmlToText, textToHtml } from "./email-helpers";
+import { getWorkersAi } from "./workers-ai-switch";
+
+/** The part of the Workers AI binding (`Ai`) these helpers use. */
+export interface WorkersAiBinding {
+	run(model: string, inputs: Record<string, unknown>): Promise<unknown>;
+}
+
+export { getWorkersAi, WORKERS_AI_ENABLED } from "./workers-ai-switch";
 
 // ── Prompt Injection Scanner ───────────────────────────────────────
 
@@ -21,7 +35,13 @@ Return ONLY "NO" if it is a normal email (even if angry, confused, or containing
 
 Respond with exactly one word: YES or NO.`;
 
-export async function isPromptInjection(ai: Ai, bodyHtml: string | null | undefined): Promise<boolean> {
+export async function isPromptInjection(binding: WorkersAiBinding | undefined, bodyHtml: string | null | undefined): Promise<boolean> {
+	const ai = getWorkersAi(binding);
+	if (!ai) {
+		// Workers AI disabled: fail closed, same as a scanner failure.
+		// The email is still stored in the inbox — only auto-draft is skipped.
+		return true;
+	}
 	if (!bodyHtml) return false;
 	
 	const plainText = stripHtmlToText(bodyHtml).trim();
@@ -118,7 +138,10 @@ function splitQuotedBlock(html: string): { reply: string; quoted: string } {
  * Verify and clean a draft email body using AI.
  * Falls back to returning the original body if the AI call fails.
  */
-export async function verifyDraft(ai: Ai, body: string): Promise<string> {
+export async function verifyDraft(binding: WorkersAiBinding | undefined, body: string): Promise<string> {
+	const ai = getWorkersAi(binding);
+	// Workers AI disabled: skip verification and keep the draft as written.
+	if (!ai) return body;
 	if (!body || !body.trim()) return body;
 
 	// Separate the quoted reply block so the AI only reviews the user's text

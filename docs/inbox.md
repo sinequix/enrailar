@@ -24,7 +24,7 @@ Bindings:
 | `EMAIL_AGENT` | Durable Object, clase `EmailAgent`. |
 | `EMAIL_MCP` | Durable Object, clase `EmailMCP`. `/mcp` vive en el mismo Worker que la UI. |
 | `BUCKET` | El R2 del stack. |
-| `AI` | Workers AI. |
+| `AI` | Workers AI. Quitado mientras Workers AI está desactivado (`WORKERS_AI_ENABLED = false` en `apps/inbox/workers/lib/workers-ai-switch.ts`), hasta migrar a otro router. Sin él, el agente responde 503, el auto-draft se omite y `verifyDraft` deja el borrador como está. La recepción y el guardado de correos no cambian. |
 | `EMAIL` | `send_email`, remitentes limitados a las tres casillas de rol. Sin lista de destinos. |
 | `DOMAINS` | `enrailar.com`. |
 | `EMAIL_ADDRESSES` | Las tres casillas de rol, como JSON. |
