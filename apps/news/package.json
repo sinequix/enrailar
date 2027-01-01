@@ -16,7 +16,7 @@
     "seed": "emdash seed seed/seed.json --database ./data/news.db"
   },
   "dependencies": {
-    "@astrojs/node": "11.1.14",
+    "@astrojs/node": "11.2.3",
     "@astrojs/react": "7.1.9",
     "@emdash-cms/cloudflare": "1.6.0",
     "@enrailar/shared": "workspace:*",
