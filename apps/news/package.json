@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@astrojs/node": "11.1.14",
-    "@astrojs/react": "7.1.9",
+    "@astrojs/react": "7.1.11",
     "@emdash-cms/cloudflare": "1.6.0",
     "@enrailar/shared": "workspace:*",
     "astro": "7.4.13",
